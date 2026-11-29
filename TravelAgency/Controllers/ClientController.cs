@@ -33,7 +33,7 @@ namespace TravelAgency.Controllers
         /// </summary>
         /// <param name="id">Идентификатор клиента</param>
         /// <returns>Данные клиента</returns>
-        [Authorize(Roles = TravelAgencyRole.Read)]
+        [Authorize(Roles = TravelAgencyRole.Employee)]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(ClientDto), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.BadRequest)]
@@ -46,7 +46,7 @@ namespace TravelAgency.Controllers
         /// <summary>
         /// Cоздает клиента
         /// </summary>
-        [Authorize(Roles = TravelAgencyRole.Write)]
+        [Authorize(Roles = TravelAgencyRole.Employee)]
         [HttpPost]
         [ProducesResponseType(typeof(Guid), (int)HttpStatusCode.Created)]
         [ProducesResponseType((int)HttpStatusCode.Unauthorized)]
@@ -61,7 +61,7 @@ namespace TravelAgency.Controllers
         /// <summary>
         /// Обновляет данные клиента
         /// </summary>
-        [Authorize(Roles = TravelAgencyRole.Write)]
+        [Authorize(Roles = TravelAgencyRole.Employee)]
         [HttpPatch]
         [ProducesResponseType((int)HttpStatusCode.Unauthorized)]
         [ProducesResponseType((int)HttpStatusCode.BadRequest)]

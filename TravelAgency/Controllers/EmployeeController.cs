@@ -33,7 +33,7 @@ namespace TravelAgency.Controllers
         /// Возвращает сотрудника по идентификатору
         /// </summary>
         /// <param name="id">Идентификатор Employee</param>
-        [Authorize(Roles = TravelAgencyRole.Read)]
+        [Authorize(Roles = TravelAgencyRole.Employee)]
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(EmployeeDto), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.BadRequest)]
@@ -46,7 +46,7 @@ namespace TravelAgency.Controllers
         /// <summary>
         /// Cоздает сотрудника
         /// </summary>
-        [Authorize(Roles = TravelAgencyRole.Write)]
+        [Authorize(Roles = TravelAgencyRole.Employee)]
         [HttpPost]
         [ProducesResponseType(typeof(Guid), (int)HttpStatusCode.Created)]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]
@@ -59,7 +59,7 @@ namespace TravelAgency.Controllers
         /// <summary>
         /// Обновляет status сотрудника
         /// </summary>
-        [Authorize(Roles = TravelAgencyRole.Write)]
+        [Authorize(Roles = TravelAgencyRole.Employee)]
         [HttpPatch("{id}/status")]
         [ProducesResponseType((int)HttpStatusCode.NoContent)]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]

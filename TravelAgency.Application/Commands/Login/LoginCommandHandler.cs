@@ -36,7 +36,7 @@ namespace TravelAgency.Application.Commands.Login
                     await _repository.SaveChangesAsync(cancellationToken);
                 }
 
-                var roles = new List<string> { TravelAgencyRole.Read, TravelAgencyRole.Write };
+                var roles = new List<string> { TravelAgencyRole.Employee };
                 return Result(request.Username, roles, _tokenGenerator.GenerateToken(request.Username, roles));
             }
 
@@ -50,7 +50,7 @@ namespace TravelAgency.Application.Commands.Login
                 await _repository.SaveChangesAsync(cancellationToken);
             }
 
-            var clientRoles = new List<string> { "Client" };
+            var clientRoles = new List<string> { TravelAgencyRole.Client };
             return Result(request.Username, clientRoles,
                 _tokenGenerator.GenerateToken(request.Username, clientRoles, client.Id));
         }
