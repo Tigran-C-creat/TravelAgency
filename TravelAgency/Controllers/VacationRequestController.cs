@@ -30,7 +30,7 @@ public class VacationRequestController : ControllerBase
     /// <summary>
     /// Получает все заявки на отпуск.
     /// </summary>
-    [Authorize(Roles = TravelAgencyRole.Read)]
+    [Authorize(Roles = TravelAgencyRole.Employee)]
     [HttpGet]
     [ProducesResponseType(typeof(IReadOnlyList<VacationRequestDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -46,7 +46,7 @@ public class VacationRequestController : ControllerBase
     /// <summary>
     /// Создает заявку на отпуск.
     /// </summary>  
-    [Authorize(Roles = TravelAgencyRole.Write)]
+    [Authorize(Roles = TravelAgencyRole.Client)]
     [HttpPost]
     [ProducesResponseType(typeof(Guid), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]   
@@ -56,5 +56,25 @@ public class VacationRequestController : ControllerBase
     {
         var vacationRequestId = await _mediator.Send(command, cancellationToken);
         return StatusCode(StatusCodes.Status201Created, vacationRequestId); 
+    }
+
+    /// <summary>
+    /// Обновляет статус заявки на отпуск.
+    /// </summary>
+    [Authorize(Roles = TravelAgencyRole.Employee)]
+    [HttpPatch("{id}/status")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> UpdateVacationRequestStatusAsync(
+        Guid id,
+        [FromBody] VacationRequestStatus status,
+        CancellationToken cancellationToken)
+    {
+        await _mediator.Send(new UpdateVacationRequestStatusCommand(id, status), cancellationToken);
+
+        return NoContent();
     }
 }

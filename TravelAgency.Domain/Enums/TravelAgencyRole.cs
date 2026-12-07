@@ -2,19 +2,16 @@
 {
     public static class TravelAgencyRole
     {
-        /// <summary>
-        /// Чтение.
-        /// </summary>
-        public const string Read = "Read";
+
 
         /// <summary>
-        /// Запись.
+        /// Клиент.
         /// </summary>
-        public const string Write = "Write";
+        public const string Client = "Client";
 
         /// <summary>
-        /// Запись или чтение.
+        /// Cотрудник.
         /// </summary>
-        public const string ReadOrWrite = $"{Read},{Write}";
+        public const string Employee = "Employee";
     }
 }

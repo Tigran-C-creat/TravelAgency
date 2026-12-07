@@ -4,6 +4,7 @@ using TravelAgency.Application.Interfaces;
 using TravelAgency.Domain.Entities;
 using TravelAgency.Domain.Enums;
 using TravelAgency.Domain.Interfaces;
+using TravelAgency.Shared.Constants;
 
 namespace TravelAgency.Application.Commands.VacationRequest;
 
@@ -11,11 +12,13 @@ public sealed class CreateVacationRequestCommandHandler : IRequestHandler<Create
 {
     private readonly IRepository _repository;
     private readonly ICurrentUserService _currentUser;
+    private readonly IRedisCacheService _cache;
 
-    public CreateVacationRequestCommandHandler(IRepository repository, ICurrentUserService currentUser)
+    public CreateVacationRequestCommandHandler(IRepository repository, ICurrentUserService currentUser, IRedisCacheService cache)
     {
         _repository = repository;
         _currentUser = currentUser;
+        _cache = cache;
     }
 
     public async Task<Guid> Handle(CreateVacationRequestCommand request, CancellationToken cancellationToken)
@@ -34,6 +37,7 @@ public sealed class CreateVacationRequestCommandHandler : IRequestHandler<Create
 
         await _repository.AddAsync(entity, cancellationToken);
         await _repository.SaveChangesAsync(cancellationToken);
+        await _cache.RemoveAsync(CacheKeys.AllVacationRequests);
         return entity.Id;
     }
 }

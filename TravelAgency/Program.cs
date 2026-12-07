@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authentication.JwtBearer;
+﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
@@ -53,14 +53,17 @@ builder.Services.AddScoped<IPasswordService, PasswordService>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 
+// Настраиваем авторизацию
+builder.Services.AddAuthorization();
+
 // Настраиваем авторизацию для ролей чтения и записи
-builder.Services.AddAuthorization(options =>
+/*builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("RequireReadRole", policy =>
         policy.RequireRole(TravelAgency.Domain.Enums.TravelAgencyRole.Read));
     options.AddPolicy("RequireWriteRole", policy =>
         policy.RequireRole(TravelAgency.Domain.Enums.TravelAgencyRole.Write));
-});
+});*/
 
 // Регистрируем контекст базы данных и настраиваем подключение к PostgreSQL
 builder.Services.AddDbContext<TravelAgencyContext>(options =>
