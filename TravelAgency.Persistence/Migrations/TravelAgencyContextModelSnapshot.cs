@@ -99,6 +99,10 @@ namespace TravelAgency.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Inn")
+                        .IsUnique()
+                        .HasDatabaseName("ux_company_inn");
+
                     b.ToTable("company", (string)null);
                 });
 

@@ -4,6 +4,7 @@ using StackExchange.Redis;
 using System.Data.Common;
 using TravelAgency.Shared.Exeptions;
 using FluentValidation;
+using Microsoft.EntityFrameworkCore;
 
 namespace TravelAgency.Middleware
 {
@@ -33,6 +34,13 @@ namespace TravelAgency.Middleware
             catch (ValidationException ex) 
             {
                 await HandleValidationExceptionAsync(context, ex);
+            }
+            catch (DbUpdateException ex) when (
+                ex.InnerException is PostgresException postgresException &&
+                postgresException.SqlState == PostgresErrorCodes.UniqueViolation &&
+                postgresException.ConstraintName == "ux_company_inn")
+            {
+                await HandleExceptionAsync(context, StatusCodes.Status409Conflict, "Conflict", $"Компания с таким ИНН уже существует. Ошибка PostgreSQL: {postgresException.Message}", "https://httpstatuses.com/409");
             }
             catch (RedisConnectionException ex)
             {
