@@ -54,6 +54,15 @@ namespace TravelAgency.Persistence.Repositories
             _context.Employees.FirstOrDefaultAsync(e => e.Login == login, cancellationToken);
 
         /// <summary>
+        /// Проверяет, существует ли компания с указанным ИНН.
+        /// </summary>
+        /// <param name="inn">ИНН компании</param>
+        /// <param name="cancellationToken">Токен отмены</param>
+        /// <returns>True, если компания с указанным ИНН существует; иначе false</returns>
+        public Task<bool> CompanyInnExistsAsync(string inn, CancellationToken cancellationToken = default) =>
+            _context.Companies.AnyAsync(c => c.Inn == inn, cancellationToken);
+
+        /// <summary>
         /// Получает все сущности указанного типа без отслеживания изменений.
         /// </summary>
         /// <typeparam name="T">Тип сущности</typeparam>

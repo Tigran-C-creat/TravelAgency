@@ -11,6 +11,10 @@ namespace TravelAgency.Persistence.Configurations
             builder.ToTable("company");
             builder.HasKey(x => x.Id);
 
+            builder.HasIndex(x => x.Inn)
+                .IsUnique()
+                .HasDatabaseName("ux_company_inn");
+
             // Связь Company (1) → Clients (N)
             builder
                 .HasMany(c => c.Clients)

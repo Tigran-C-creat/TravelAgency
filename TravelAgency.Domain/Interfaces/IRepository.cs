@@ -26,6 +26,14 @@ namespace TravelAgency.Domain.Interfaces
 
         Task<EmployeeEntity?> GetEmployeeByLoginAsync(string login, CancellationToken cancellationToken = default);
 
+        /// <summary>
+        /// Проверяет, существует ли компания с указанным ИНН.
+        /// </summary>
+        /// <param name="inn">ИНН компании</param>
+        /// <param name="cancellationToken">Токен отмены</param>
+        /// <returns>True, если компания с указанным ИНН существует; иначе false</returns>
+        Task<bool> CompanyInnExistsAsync(string inn, CancellationToken cancellationToken = default);
+
         Task AddAsync<T>(T entity, CancellationToken cancellationToken = default) 
             where T : class;
 
